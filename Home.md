@@ -1,1 +1,2 @@
-Welcome to the BOs-Eco-Stack-Manager wiki!
+🌍 Welcome to the Eco Stack Manager wiki!
+
