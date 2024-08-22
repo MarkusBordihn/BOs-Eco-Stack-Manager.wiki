@@ -31,3 +31,23 @@ These often require client-side modifications and processing to function properl
 
 With these optimizations, you can enjoy a smoother gaming experience without the lag caused by
 uncollected items! 🌟
+
+## Configuration Options ⚙️
+
+The following configuration options are available for the Item Entity optimization:
+
+- `allowList`: A list of items that should be only optimized, all other items will be ignored.
+- `denyList` (default: "minecraft:diamond", "minecraft:diamond_block"): A list of items that should
+  be ignored, all other items will be optimized.
+- `collectRadius` (default: 3): The radius in which items are collected and merged.
+- `maxNumberOfItemsPerWorld` (default: 128): The maximum number of items per world, regardless of
+  the type. Use `0` to disable this limit.
+- `maxNumberOfItemsPerType` (default: 32): The maximum number of items which share the same type.
+  Use
+  `0` to disable this limit.
+- `maxStackSize` (default: 64): The maximum stack size for items.
+- `movePositionToLastDrop` (default: false): Move the position of the item stack to the last drop
+  item location. This could cause issues with other mods or plugins.
+- `verificationCycle` (default: 64): The cycle in which the item verification is done. Lower values
+  will increase the server load. Higher values will decrease the server load but increase the time
+  until already removed items are detected and causing maybe unnecessary calculations.

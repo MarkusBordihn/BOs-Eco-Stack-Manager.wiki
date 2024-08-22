@@ -10,6 +10,7 @@ This mod enhances the handling of Experience Orbs by:
 - **Combining orbs** regardless of their ID and XP values.
 - **Removing older or excessive orbs** to maintain server performance.
 - **Server-side optimization** to avoid client-side lag or issues.
+- **Removed ghost orbs** that are not visible with <= 0 exp, but still exist.
 
 ## 🕹️ Standard Vanilla Behavior
 
@@ -29,3 +30,12 @@ These often require client-side rendering and processing to function properly.
 
 With these optimizations, you can enjoy a smoother gaming experience without the lag caused by
 uncollected Experience Orbs! 🌟
+
+## Configuration Options ⚙️
+
+The following configuration options are available for the Experience Orb optimization:
+
+- `collectRadius` (default: 4): The radius in which experience orbs are collected and merged. Use
+  `0` to disable this feature.
+- `movePositionToLastDrop` (default: false): Move the position of the item stack to the last drop
+  item location. This could cause issues with other mods or plugins.
