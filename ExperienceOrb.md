@@ -1,41 +1,38 @@
 # 🌟 Experience Orb
 
-Experience Orbs can cause lag in large monster farms or if they are left uncollected.
+Experience orbs pile up quickly in mob farms and cost server time on every tick. Vanilla only merges
+orbs of the same value that almost touch each other, so a busy farm floor fills up with hundreds of
+them.
 
-## ✨ Optimizations
+All options on this page live in `config/eco_stack_manager/experience_orb.cfg`, see
+[Configuration](Configuration).
 
-This mod enhances the handling of Experience Orbs by:
+## 🧲 Merging
 
-- **Clustering orbs** within a wider range of 4 blocks.
-- **Combining orbs** regardless of their ID and XP values.
-- **Removing older or excessive orbs** to maintain server performance.
-- **Server-side optimization** to avoid client-side lag or issues.
-- **Removed ghost orbs** that are not visible with <= 0 exp, but still exist.
+When a new orb appears, it is merged into an orb nearby:
 
-## 🕹️ Standard Vanilla Behavior
+- **Any value**: orbs merge regardless of their experience value.
+- **Distance**: within `collect_radius` blocks (default `4`, up to `64`) in every direction. `0`
+  turns merging off.
+- **No experience lost**: the values add up exactly. A merged orb holds at most 32,767 experience,
+  the largest value vanilla can save. Further orbs start a new one instead of losing the rest.
+- **Despawn timer**: the merged orb keeps the timer of the younger orb.
+- **Position**: by default the existing orb stays where it is. With
+  `move_position_to_last_drop=true` it moves towards the newest orb.
+- **Ghost orbs**: orbs with 0 or less experience are invisible, give nothing and are removed right
+  away.
 
-In vanilla Minecraft, Experience Orbs are only cluster if they meet the following conditions:
+## 🧹 Stale orbs
 
-- Within a 0.5 block radius of each other.
-- Their IDs are more than 40 numbers apart.
-- Have the same XP values.
+Because each merge keeps the younger timer, an orb in a running farm can live forever. With
+`remove_stale_orbs=true` (default), orbs older than `stale_orb_age_seconds` (default `6000`, that is
+100 minutes) are removed. The check runs every 10 seconds. Values below 300 seconds are raised to
+300, the vanilla despawn time.
 
-## 🔧 Other Mods and Plugins Behavior
+The age restarts when the chunk is unloaded and loaded again, because vanilla does not save it. Set
+`remove_stale_orbs=false` to keep every orb.
 
-Most other mods and plugins do not alter the XP values of existing Experience Orbs, opting instead
-for custom Experience Orbs.
-These often require client-side rendering and processing to function properly.
+## 🚫 What is left alone
 
-## 🚀 Performance Improvements
-
-With these optimizations, you can enjoy a smoother gaming experience without the lag caused by
-uncollected Experience Orbs! 🌟
-
-## Configuration Options ⚙️
-
-The following configuration options are available for the Experience Orb optimization:
-
-- `collectRadius` (default: 4): The radius in which experience orbs are collected and merged. Use
-  `0` to disable this feature.
-- `movePositionToLastDrop` (default: false): Move the position of the item stack to the last drop
-  item location. This could cause issues with other mods or plugins.
+- Orbs in a dimension on the `dimension_deny_list`.
+- All orbs while Clumps is installed, Clumps handles them then.
