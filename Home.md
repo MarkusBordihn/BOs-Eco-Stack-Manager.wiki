@@ -14,17 +14,20 @@ new features came on top:
 
 - **Oversized piles**: up to 100,000 items of one kind in a single entity, labeled like
   `Cobblestone ×1,024`, saved with the world and usable by players and hoppers.
-- **Death drop protection**: the items of a dead player are never merged or cleaned up, and you
-  decide how long they stay.
+- **Death drop protection**: the items of a dead player are never merged or cleaned up by the mod,
+  and you decide how long they stay.
 - **Despawn times per item, tag or mod**: let cobblestone vanish after a minute and keep logs for
   ten.
 - **Smarter limits**: only new drops trigger the cleanup, loading a chunk never deletes items, and
-  plain items go before named, enchanted or otherwise special ones.
+  named, enchanted or otherwise special items are never removed.
 - **Item tags and whole mods in every list**, for example `#minecraft:logs` or `create:*`.
 - **Commands** to collect nearby drops, pack ingots into blocks, find the chunks with the most drops
   and reload the configuration without a restart.
 - **No lost items or experience**: merges add up exactly, also across the vanilla stack limit and
   for very large orbs.
+
+Version 2.1 also merges drops that already lie on the ground, keeps new drops, container contents and
+items dropped by players safe from the limits, and leaves display items alone.
 
 Each release is checked by automated unit, game and client tests on every supported loader.
 

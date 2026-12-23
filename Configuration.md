@@ -12,14 +12,16 @@ the first start. After editing, run `/eco_stack_manager reload` or restart the s
 | `move_position_to_last_drop`    | `false`   |               | Moves merged drops towards the newest drop.               |
 | `oversized_stacks`              | `false`   |               | Merges beyond the stack size into labeled piles.          |
 | `max_oversized_count`           | `4096`    | 64–100,000    | Largest pile.                                             |
-| `max_number_of_items_per_world` | `128`     | `0` = off     | Item limit per dimension.                                 |
-| `max_number_of_items_per_type`  | `32`      | `0` = off     | Item limit per item type and dimension.                   |
+| `max_number_of_items_per_world` | `256`     | `0` = off     | Item limit per dimension.                                 |
+| `max_number_of_items_per_type`  | `128`     | `0` = off     | Item limit per item type and dimension.                   |
+| `minimum_removal_age_seconds`   | `10`      | 0–300         | New drops are safe from the limits for this long.         |
+| `resting_merge_interval_seconds` | `30`     | 0–3600        | Seconds between merges of resting drops, `0` = off.       |
 | `allow_list`                    | empty     |               | If set, only these items are handled.                     |
-| `deny_list`                     | valuables |               | Items that are never touched.                             |
+| `deny_list`                     | valuables |               | Items that are never merged or limited.                   |
 | `dimension_deny_list`           | empty     |               | Dimensions where drops are not handled.                   |
 | `despawn_seconds`               | empty     | -1–1938       | Despawn time per item, tag or mod.                        |
 | `protect_death_drops`           | `true`    |               | Keeps player death drops away from merging and limits.    |
-| `death_drop_despawn_seconds`    | `300`     | -1–1938       | Despawn time of death drops, `-1` = never.                |
+| `death_drop_despawn_seconds`    | `300`     | -1–1938       | `-1` = never. Needs `protect_death_drops=true`.           |
 | `verification_cycle`            | `64`      | 1–1000        | Handled drops between two cleanups of the tracking data.  |
 
 Details: [Item Entity](ItemEntity).
@@ -99,8 +101,9 @@ value:
 - Too large: capped to the maximum, for example a `collect_radius` of 100 becomes 64.
 - Too small: the default, after a reload the last valid value. A `stale_orb_age_seconds` below 300
   becomes 300.
-- A `compact_permission_level` outside 0–4: the default.
-- A list entry that is not a valid name, tag or mod: skipped.
+- A `compact_permission_level` outside 0–4: the default, after a reload the last valid value.
+- A list entry that is not a valid name, tag or mod, or a `despawn_seconds` entry without valid
+  seconds: skipped.
 
 Your entry stays in the file so you can fix it. Missing keys are added with their default.
 

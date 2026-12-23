@@ -35,4 +35,5 @@ The age restarts when the chunk is unloaded and loaded again, because vanilla do
 ## 🚫 What is left alone
 
 - Orbs in a dimension on the `dimension_deny_list`.
+- Named, floating or invulnerable orbs, for example decoration placed by a command.
 - All orbs while Clumps is installed, Clumps handles them then.

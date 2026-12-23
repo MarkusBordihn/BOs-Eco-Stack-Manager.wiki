@@ -14,8 +14,8 @@ All commands start with `/eco_stack_manager`.
 
 `/eco_stack_manager collect [radius]` teleports every drop and experience orb within the radius to
 your position, so you pick them up right away as far as your inventory has room. The radius goes
-from 1 to 64 blocks, default 16. Drops that cannot be picked up yet, like freshly thrown items or
-display items, stay where they are.
+from 1 to 64 blocks, default 16. Drops that cannot be picked up yet, like freshly thrown items, and
+display items (named, tagged, floating or invulnerable) stay where they are.
 
 Note that this also pulls in the death drops of other players nearby.
 
@@ -46,7 +46,8 @@ Use it to find the farm or machine that floods your server with items.
 ## 🔄 reload
 
 `/eco_stack_manager reload` reads all configuration files again. Changes apply right away, no
-restart needed. New despawn times only affect drops that appear after the reload.
+restart needed. New despawn times only affect drops that appear after the reload. Drops that were on
+the `deny_list` when they appeared are handled once their chunk is loaded again.
 
 ## 🐞 debug
 
